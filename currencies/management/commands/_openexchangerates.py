@@ -81,7 +81,7 @@ class CurrencyHandler(BaseHandler):
         """Return rate timestamp as a datetime/date or None"""
         self.get_latestcurrencyrates(base)
         try:
-            return datetime.fromtimestamp(self.rates["timestamp"])
+            return datetime.fromtimestamp(float(self.rates["timestamp"]))
         except KeyError:
             return None
 
